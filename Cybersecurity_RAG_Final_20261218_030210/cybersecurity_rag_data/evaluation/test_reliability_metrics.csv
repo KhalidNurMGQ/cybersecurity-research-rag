@@ -1,0 +1,7 @@
+Metric,Result (%)
+RAG citation validation,100.0
+RAG JSON validity,100.0
+No-RAG JSON validity,100.0
+RAG abstention accuracy,80.0
+RAG false insufficient-evidence rate,21.73913043478261
+RAG insufficient-evidence detection rate,85.71428571428571

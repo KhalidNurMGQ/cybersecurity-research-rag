@@ -1,0 +1,23 @@
+{
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+    "generator_model": "Qwen/Qwen3.5-9B",
+    "corpus_size": 5000,
+    "embedding_dimensions": 1024,
+    "top_k": 3,
+    "min_similarity": 0.7,
+    "temperature": 0.0,
+    "quantization": "4-bit NF4",
+    "max_new_tokens": 768,
+    "enable_thinking": false,
+    "development_questions": 10,
+    "test_questions": 30,
+    "development_hit_rate": 0.8888888888888888,
+    "development_recall": 0.8888888888888888,
+    "development_mrr": 0.8888888888888888,
+    "limitations": [
+        "Only one insufficient-evidence development question",
+        "Gold relevance judgments may be incomplete",
+        "Q009 retrieved relevant alternative papers but missed gold IDs",
+        "Evaluation is based on abstracts rather than full papers"
+    ]
+}

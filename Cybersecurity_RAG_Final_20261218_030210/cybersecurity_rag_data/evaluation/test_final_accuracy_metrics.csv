@@ -1,0 +1,4 @@
+Metric,Correct,Evaluated,Result (%)
+RAG answer accuracy,16,23,69.56521739130434
+No-RAG answer accuracy,13,23,56.52173913043478
+RAG evidence grounding,13,20,65.0

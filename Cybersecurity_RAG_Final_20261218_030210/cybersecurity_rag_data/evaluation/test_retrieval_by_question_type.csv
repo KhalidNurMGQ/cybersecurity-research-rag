@@ -1,0 +1,3 @@
+question_type,questions,hit_rate,recall,mrr
+corpus_derived,20,0.8,0.8,0.8
+independent_answerable,3,0.3333333333333333,0.16666666666666666,0.3333333333333333

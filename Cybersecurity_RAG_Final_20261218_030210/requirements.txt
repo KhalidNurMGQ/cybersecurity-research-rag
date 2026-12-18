@@ -1,0 +1,17 @@
+# Cybersecurity RAG project dependencies
+# Use a CUDA-compatible PyTorch installation for GPU inference.
+
+torch
+transformers==5.24.1
+sentence-transformers
+accelerate==1.16.0
+bitsandbytes
+huggingface-hub>=0.25.0,<2.0
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+requests
+tqdm
+spacy

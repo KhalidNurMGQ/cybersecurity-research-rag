@@ -1,0 +1,8 @@
+{
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "number_of_documents": 5000,
+  "embedding_dimension": 1024,
+  "max_sequence_length": 8192,
+  "query_instruction": "Instruct: Given a cybersecurity research question, retrieve relevant arXiv paper abstracts that provide evidence to answer the question.\nQuery: ",
+  "normalized_embeddings": true
+}

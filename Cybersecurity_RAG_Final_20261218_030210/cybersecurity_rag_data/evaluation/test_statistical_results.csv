@@ -1,0 +1,2 @@
+test,sample_size,both_correct,rag_only_correct,no_rag_only_correct,both_incorrect,discordant_pairs,p_value,alpha,statistically_significant
+Exact two-sided McNemar,23,9,7,4,3,11,0.548828125,0.05,False

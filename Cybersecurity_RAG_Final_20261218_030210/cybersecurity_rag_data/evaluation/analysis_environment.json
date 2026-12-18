@@ -1,0 +1,21 @@
+{
+    "environment": "CPU analysis runtime",
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1",
+        "sentence-transformers": "5.7.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "Not installed",
+        "huggingface-hub": "1.33.0",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "scikit-learn": "1.6.1",
+        "matplotlib": "3.10.0",
+        "requests": "2.34.2",
+        "tqdm": "4.67.3",
+        "spacy": "3.8.21"
+    }
+}
