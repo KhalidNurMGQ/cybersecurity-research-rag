@@ -1,0 +1,24 @@
+# Local Python files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large source archives, caches and development backups
+cybersecurity_rag_data/raw/
+cybersecurity_rag_data/interim/
+cybersecurity_rag_data/backup_before_keyword_update/
+*_backup_*.csv
+*.zip
+.cache/
+Execution.ipynb
