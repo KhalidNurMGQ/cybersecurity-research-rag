@@ -15,7 +15,7 @@ and assess the reliability of generated information.
 Source: common-pile/arxiv_abstracts_filtered
 
 - Original dataset: 2,504,679 arXiv abstracts
-- Keyword-matched candidates: 91,993
+- Initial keyword-matched candidates: 91,993 (revised screening total was not recorded)
 - Final sampled corpus: 5,000 abstracts
 - Reservoir sampling seed: 42
 - Metadata enrichment: arXiv API
@@ -130,6 +130,8 @@ Rebuilding the document index is unnecessary for these experiments.
 ## Project files
 
 - cybersecurity_rag_exam_qwen.py: Main implementation
+- cybersecurity_rag_experiment.ipynb: Experimental execution and analysis notebook
+- [data_preparation_handover.txt](data_preparation_handover.txt): Historical data-preparation record documenting the initial and revised relevance audits and Zipf comparison
 - requirements.txt: Software dependencies
 - cybersecurity_rag_data/processed/: Corpus and embedding index
 - cybersecurity_rag_data/evaluation/: Questions, configurations,
