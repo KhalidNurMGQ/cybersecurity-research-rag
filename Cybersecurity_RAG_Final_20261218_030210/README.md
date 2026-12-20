@@ -131,7 +131,6 @@ Rebuilding the document index is unnecessary for these experiments.
 
 - cybersecurity_rag_exam_qwen.py: Main implementation
 - cybersecurity_rag_experiment.ipynb: Experimental execution and analysis notebook
-- [data_preparation_handover.txt](data_preparation_handover.txt): Historical data-preparation record documenting the initial and revised relevance audits and Zipf comparison
 - requirements.txt: Software dependencies
 - cybersecurity_rag_data/processed/: Corpus and embedding index
 - cybersecurity_rag_data/evaluation/: Questions, configurations,
