@@ -265,17 +265,17 @@ def get_metadata(value: Any) -> dict[str, Any]:
 
 
 def clean_text_light(text: Any) -> str:
-    """Lecture 2: fix Unicode and whitespace, but keep the wording intact.
+    """Normalize Unicode and whitespace while preserving the original wording.
 
     This is deliberately light cleaning for an LLM/RAG corpus. We preserve
     case, punctuation, numbers and stopwords because they can carry meaning.
     """
     text = unicodedata.normalize("NFC", str(text or ""))
-    return " ".join(text.strip().split())  # str methods from Lecture 2
+    return " ".join(text.strip().split())  # Collapse repeated whitespace.
 
 
 def matched_cyber_terms(abstract: str) -> list[str]:
-    """Use Lecture 2 lowercasing + regular expressions for keyword screening.
+    """Use lowercasing and regular expressions for keyword screening.
 
     Lowercasing is applied to a temporary search copy only. The saved abstract
     keeps its original case, punctuation, numbers and stopwords for RAG.
@@ -537,10 +537,10 @@ def make_relevance_review(papers: Sequence[dict[str, Any]], sample_size: int = 1
 
 
 # =============================================================================
-# PART 5 — LECTURE 2: LIGHT CLEANING AND CLASSICAL TEXT EXPLORATION
+# PART 5 — LIGHT CLEANING AND CORPUS EXPLORATION
 # =============================================================================
 def clean_existing_data() -> None:
-    """Apply the Lecture 2 light-cleaning function to files already prepared.
+    """Apply light text cleaning to previously prepared data files.
 
     This is useful if the old version of the script has already scanned the large
     archives. It updates saved candidate/corpus text without scanning 1.1 GB again.
@@ -575,9 +575,9 @@ def clean_existing_data() -> None:
 
 
 def analyze_zipf() -> None:
-    """Run a corpus-level version of the Lecture 2 Zipf word-frequency analysis.
+    """Analyze the corpus word-frequency distribution using Zipf's law.
 
-    Uses the same core tools as the coding challenge: regex tokenization,
+    Uses standard text-analysis tools: regex tokenization,
     Counter, NumPy log transforms, SciPy linear regression, pandas and Matplotlib.
     This is an exploratory corpus diagnostic, not a relevance filter.
     """
@@ -602,7 +602,7 @@ def analyze_zipf() -> None:
 
     for paper in read_jsonl(CORPUS):
         abstract = clean_text_light(paper.get("abstract", ""))
-        # Same basic pattern as Lecture 2's Zipf challenge: lowercase + regex tokens.
+        # Lowercase the abstract and extract word tokens using regex.
         tokens = re.findall(r"\b\w+\b", abstract.lower())
         if not tokens:
             continue
@@ -625,7 +625,7 @@ def analyze_zipf() -> None:
     fit = linregress(log_rank, log_frequency)
     fitted_frequency = np.exp(fit.intercept) * ranks ** fit.slope
 
-    # pandas creates a clear, inspectable CSV like the lecture's answer-table workflow.
+    # Save the ranked word-frequency table as an inspectable CSV.
     frequency_table = pd.DataFrame({
         "rank": ranks.astype(int),
         "word": words,
@@ -670,7 +670,7 @@ def analyze_zipf() -> None:
 
 
 def inspect_spacy(arxiv_id: Optional[str] = None, max_tokens: int = 80) -> None:
-    """Show Lecture 2 spaCy features for one paper without changing RAG text."""
+    """Inspect spaCy linguistic features without changing the RAG input text."""
     try:
         import spacy
     except ImportError as error:
@@ -922,7 +922,7 @@ class CybersecurityRAG:
                                min_similarity: Optional[float] = None,
                                date_from: Optional[str] = None,
                                date_to: Optional[str] = None) -> list[dict[str, Any]]:
-        """Christian equivalent: retrieve_relevant_docs(), with Lecture 7 improvements.
+        """Retrieve relevant abstracts with date filtering and a similarity cutoff.
 
         - Filter dates before ranking, if dates are supplied.
         - Return up to top_k documents, not only one.
