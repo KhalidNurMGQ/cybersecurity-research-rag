@@ -1,104 +1,62 @@
 #!/usr/bin/env python3
-"""Cybersecurity Research RAG — one-file exam project.
+"""
+Cybersecurity Research Intelligence using RAG
+SDU - News and Market Sentiment Analytics, 2026
 
-MANUAL DATA DOWNLOAD
--------------------
-Download BOTH files from:
+PROJECT OVERVIEW
+----------------
+A retrieval-augmented generation system for cybersecurity research
+intelligence, evaluated against the same language model without retrieval.
+
+The implementation builds upon the sduNewsRag architecture
+presented by Christian Vedel (2026).
+
+DATA SOURCE
+-----------
 https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered
 
-Put them in cybersecurity_rag_data/raw/:
+For data preparation from scratch, manually download both archives into
+cybersecurity_rag_data/raw/:
   arxiv-abstracts-dolma-0000.json.gz
   arxiv-abstracts-dolma-0001.json.gz
 
-This script does NOT download the large archives. It reads them directly from
- disk, screens abstracts for cybersecurity topics, and looks up missing paper
- metadata (titles/categories) through the arXiv API using each arXiv ID.
+The final corpus contains 5,000 abstracts selected through keyword
+filtering, reservoir sampling and metadata enrichment via the arXiv API.
+The saved corpus and embedding index can be reused for evaluation.
 
-WORKFLOW
---------
-  1. check-data             Check that both manually downloaded files exist.
-  2. prepare                Scan/filter abstracts and enrich metadata.
-  3. clean-existing         Apply Lecture 2 light cleaning to saved data (no rescan).
-  4. analyze-zipf           Explore corpus word frequencies using the Lecture 2 challenge tools.
-  5. inspect-spacy          Inspect tokens, lemmas, POS and stopwords on one abstract.
-  6. manual review CSV     Inspect a sample of abstracts for filter quality.
-  7. build-index            Create and save sentence embeddings.
-  8. retrieve               Test retrieval without selecting a generation model.
-  9. ask                    Ask a question with RAG (choose a model at runtime).
- 10. make-eval-template     Create 40 questions, including insufficient-evidence cases.
- 11. evaluate               Compare RAG with the same LLM without retrieval.
- 12. score                  Calculate metrics after manually scoring answers.
+NLP METHODS
+-----------
+- Regular-expression filtering and light text preprocessing.
+- Word-frequency analysis using Zipf's law.
+- Semantic embeddings and cosine similarity.
+- Evidence-based answer generation and citation ID validation.
 
-ARCHITECTURE — BASED ON CHRISTIAN'S SDU NEWS RAG
-------------------------------------------------
-  sduNewsRag                -> CybersecurityRAG
-  embed_text()              -> embed_text()
-  vector_lib()              -> vector_lib()
-  retrieve_relevant_docs()  -> retrieve_relevant_docs()
-  query_rag()               -> query_rag()
+RAG DESIGN
+----------
+- Multiple-document retrieval with a similarity threshold.
+- Optional publication-date filtering.
+- Structured responses with an insufficient-evidence indicator.
+- Separate assessment of retrieval, correctness and grounding.
+- Comparison against the same generator without retrieval.
+- Sequential model loading to reduce GPU memory requirements.
 
-RAG IMPROVEMENTS FROM LECTURE 7
--------------------------------
-- retrieve multiple documents (top_k), not only one;
-- reject results below a relevance threshold;
-- optionally filter by publication date BEFORE ranking;
-- tell the LLM to answer only from retrieved abstracts and cite arXiv IDs;
-- let the system abstain if no relevant evidence was retrieved;
-- request structured JSON and validate its format/citation IDs;
-- do not ask the same LLM to censor its own answer;
-- evaluate retrieval and answers against hand-written questions;
-- compare RAG with the same LLM answering without retrieval.
+FINAL EXPERIMENTAL CONFIGURATION
+--------------------------------
+Embedding: Qwen/Qwen3-Embedding-0.6B
+Generator: Qwen/Qwen3.5-9B
+Quantization: 4-bit NF4 with FP16 computation on CUDA
+Top-K: 3
+Similarity threshold: 0.70
+Temperature: 0.0 (greedy decoding)
+Maximum output: 768 tokens
 
-LECTURE 2 METHODS USED IN THIS PROJECT
----------------------------------------
-- clean_text_light(): Unicode NFC + strip/split whitespace normalization;
-- matched_cyber_terms(): lowercase search copy + regular-expression matching;
-- analyze-zipf: re tokenization, Counter, NumPy log transforms, SciPy linregress,
-  pandas frequency table and Matplotlib plot (adapted to the whole abstract corpus);
-- inspect-spacy: inspect tokens, lemmas, POS tags and stopword flags on one abstract.
+These are the settings used in the final evaluation, not necessarily
+the exploratory defaults of every command.
 
-We do NOT remove stopwords, punctuation or numbers from the RAG abstracts: the
-Lecture 2 slides specifically advise light cleaning for LLM input. AFINN sentiment
-scoring is not used because this project is not a sentiment-analysis task.
-
-MODEL CHOICE
-------------
-The embedding model is Qwen/Qwen3-Embedding-0.6B by default.
-The generation adapter uses Qwen/Qwen3.5-9B in 4-bit NF4 on CUDA by default.
-Retrieval and generation run in separate GPU phases; existing document vectors
-are reused. The same generator and decoding settings are used in both conditions.
-
-INSTALL
--------
-Core pipeline and Qwen3 embeddings (Transformers 4.51+ required):
-  pip install requests numpy "transformers>=4.51.0" "sentence-transformers>=2.7.0"
-
-Lecture 2 Zipf / word-frequency analysis (optional command):
-  pip install pandas matplotlib scipy
-
-Lecture 2 spaCy inspection (optional command):
-  pip install spacy
-  python -m spacy download en_core_web_sm
-
-For Qwen3.5 generation on a CUDA GPU, install compatible Transformers,
-Accelerate and bitsandbytes versions. The successful Colab setup used
-Transformers 5.24.1, Accelerate 1.16.0 and bitsandbytes 0.51.0.
-
-PILOT
------
-  python cybersecurity_rag_exam_qwen.py check-data
-  python cybersecurity_rag_exam_qwen.py prepare --max-candidates 5000
-  python cybersecurity_rag_exam_qwen.py clean-existing
-  python cybersecurity_rag_exam_qwen.py analyze-zipf
-  python cybersecurity_rag_exam_qwen.py build-index
-  python cybersecurity_rag_exam_qwen.py retrieve --question "How are machine-learning systems attacked?"
-
-The 5,000 candidate pilot is sampled across BOTH full archives. By default, both
-compressed files are scanned in full. For a quick technical test only, pass
---max-records-per-file 50000 to read just the first 50,000 records of each file;
-that shortcut is not a representative final dataset. Use --max-candidates 0 to
-keep every keyword match. Full metadata enrichment can take a long time because arXiv asks clients
-to leave about three seconds between consecutive API requests.
+INSTALLATION AND REPRODUCIBILITY
+--------------------------------
+See README.md and requirements.txt for installation, execution and
+reproduction instructions. Run this script with --help for commands.
 """
 
 # =============================================================================
