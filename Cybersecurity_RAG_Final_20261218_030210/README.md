@@ -150,7 +150,7 @@ Rebuilding the document index is unnecessary for these experiments.
 - Abstract-level evaluation rather than full-paper evaluation
 - AI-assisted scoring with human verification
 - Insufficient evidence to establish statistical superiority
-- Exact historical GPU dependency versions were not fully recorded
+- Exact historical dependency versions and model revisions were not fully recorded
 
 ## Conclusion
 
